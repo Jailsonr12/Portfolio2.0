@@ -20,7 +20,7 @@
         <a *ngIf="projeto.git" [href]="projeto.git" target="_blank" rel="noopener">GitHub</a>
         <a *ngIf="projeto.link" [href]="projeto.link" target="_blank" rel="noopener">Ver projeto</a>
         <a *ngIf="projeto.rota" [routerLink]="projeto.rota">Ver a prova</a>
-        <span class="privado" *ngIf="!projeto.git && !projeto.link">Repositório privado</span>
+        <span class="privado" *ngIf="!projeto.git && !projeto.link">{{ projeto.nota || 'Repositório privado' }}</span>
     </div>
 </article>
 <app-modal-img *ngIf="showFullscreen" [fullimag]="true" [fullscreenImageUrl]="fullscreenImageUrl" (closeModal)="closeModal()"></app-modal-img>
