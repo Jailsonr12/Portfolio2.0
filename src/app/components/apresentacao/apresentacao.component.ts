@@ -106,7 +106,7 @@ export class ApresentacaoComponent {
         'Documentada com Swagger e banco em Docker: sobe com um comando.',
       ],
       tecnologias: ['Java 21', 'Spring Boot 3', 'Spring Data JPA', 'PostgreSQL', 'Docker', 'Swagger'],
-      git: 'https://github.com/Jailsonr12/Desafio',
+      git: 'https://github.com/Jailsonr12/hotel-api',
     },
     {
       title: 'No Limite Multas',
