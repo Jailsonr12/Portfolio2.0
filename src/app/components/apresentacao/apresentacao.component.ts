@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
 export interface Projeto {
   title: string;
   img: string;
-  tipo: string;        // Pessoal, Desafio técnico, Curso, Cliente, Estudo
+  tipo: string;        // Senior Sistemas, Pessoal, Desafio técnico, Curso, Freelance
   ano: string;
   resumo: string;      // uma ou duas frases: o que é
   destaques: string[]; // o que eu fiz e o que isso mostra
@@ -12,6 +12,7 @@ export interface Projeto {
   git?: string;
   link?: string;
   rota?: string;     // página interna com a prova do projeto
+  nota?: string;     // texto no lugar de "Repositório privado" quando não há link
 }
 
 @Component({
@@ -22,6 +23,21 @@ export interface Projeto {
 export class ApresentacaoComponent {
 
   projetos: Projeto[] = [
+    {
+      title: 'Simulador Ronda X',
+      img: './assets/simulador_ronda_x.png',
+      tipo: 'Senior Sistemas',
+      ano: '2025 – 2026',
+      resumo: 'Simula a SDK de dispositivos de acesso (leitor facial, leitora de crachá) e confere sozinho se o driver do fabricante conversa certo com o GRS, sem depender do equipamento físico.',
+      destaques: [
+        'Cobre os 43 endpoints da SDK com 40 cenários de teste.',
+        'Na primeira homologação achou 4 defeitos no driver do fabricante. Ganho estimado de 70% no tempo de homologação.',
+        'Ideia minha, de quando eu era QA. Com IA de apoio, saiu em 2 meses e meio, contra 10 estimados à mão.',
+        'Apresentado na agenda interna "Acelerando o Futuro: IA na Tecnologia e Desenvolvimento".',
+      ],
+      tecnologias: ['Java', 'Spring Boot', 'WebSocket', 'APIs REST', 'Maven'],
+      nota: 'Ferramenta interna',
+    },
     {
       title: 'Jajá News IA',
       img: './assets/jaja_news_ia.png',
@@ -51,6 +67,21 @@ export class ApresentacaoComponent {
       tecnologias: ['Java 25', 'Spring Boot', 'PostgreSQL', 'TypeScript', 'Docker Compose', 'Ollama', 'nginx'],
     },
     {
+      title: 'Jajá Ofertas',
+      img: './assets/jaja_ofertas.png',
+      tipo: 'Pessoal',
+      ano: '2026',
+      resumo: 'Canal de ofertas no Telegram que roda sozinho: busca ofertas nas APIs oficiais de afiliado (Shopee, AliExpress e Lomadee), confere o desconto e publica.',
+      destaques: [
+        'O desconto é provado pelo histórico de preço próprio (mediana de 30 dias), não pelo "preço de" da loja.',
+        'Sem histórico ainda, o post diz que o desconto é o que a loja informa. Todo post avisa que o link é de afiliado.',
+        'Cada loja é um adaptador separado. Um teste de arquitetura (Spring Modulith) quebra o build se um módulo usar a parte interna de outro.',
+        'Roda numa VPS com Docker. Os testes sobem um PostgreSQL de verdade.',
+      ],
+      tecnologias: ['Java 25', 'Spring Boot 4', 'Spring Modulith', 'PostgreSQL', 'Docker', 'API do Telegram'],
+      link: 'https://t.me/jajaofertas',
+    },
+    {
       title: 'HoverTraduz',
       img: './assets/hovertraduz.png',
       tipo: 'Pessoal',
@@ -78,17 +109,16 @@ export class ApresentacaoComponent {
       git: 'https://github.com/Jailsonr12/Desafio',
     },
     {
-      title: 'API de Animes',
-      img: './assets/anime_api_santander.png',
-      tipo: 'Bootcamp',
-      ano: '2023',
-      resumo: 'API RESTful de animes, projeto final do Santander Bootcamp Fullstack Java + Angular.',
+      title: 'No Limite Multas',
+      img: './assets/no_limite_multas.png',
+      tipo: 'Freelance',
+      ano: '2024',
+      resumo: 'Site institucional de uma empresa de recursos de multas, com chamada direta para o WhatsApp.',
       destaques: [
-        'CRUD completo com Spring Data JPA e contrato documentado com OpenAPI.',
-        'Meu primeiro projeto em Spring Boot 3.',
+        'Página leve e responsiva, publicada na Vercel.',
       ],
-      tecnologias: ['Java 17', 'Spring Boot 3', 'Spring Data JPA', 'OpenAPI', 'Maven'],
-      git: 'https://github.com/Jailsonr12/anime',
+      tecnologias: ['HTML', 'CSS', 'JavaScript'],
+      link: 'https://no-limite-multas-project.vercel.app',
     },
     {
       title: 'efood',
@@ -117,70 +147,6 @@ export class ApresentacaoComponent {
       tecnologias: ['C#', '.NET', 'Angular', 'TypeScript', 'MySQL'],
       git: 'https://github.com/more-devs-2-blu/code-go?tab=readme-ov-file',
       link: 'https://www.youtube.com/watch?v=_BxGygkm3Lc&t=6s',
-    },
-    {
-      title: 'No Limite Multas',
-      img: './assets/no_limite_multas.png',
-      tipo: 'Freelance',
-      ano: '2024',
-      resumo: 'Site institucional de uma empresa de recursos de multas, com chamada direta para o WhatsApp.',
-      destaques: [
-        'Página leve e responsiva, publicada na Vercel.',
-      ],
-      tecnologias: ['HTML', 'CSS', 'JavaScript'],
-      link: 'https://no-limite-multas-project.vercel.app',
-    },
-    {
-      title: 'Site do Totoro',
-      img: './assets/site_do_totoro.png',
-      tipo: 'Estudo',
-      ano: '2022',
-      resumo: 'Consumo da API do Studio Ghibli com detalhes e trailers dos filmes.',
-      destaques: [
-        'Meu primeiro contato com fetch e JSON. A API foi desativada, o site segue como registro.',
-      ],
-      tecnologias: ['HTML', 'CSS', 'JavaScript'],
-      git: 'https://github.com/Jailsonr12/siteDoTotoro/tree/master',
-      link: 'https://site-do-totoro.vercel.app/home.html',
-    },
-    {
-      title: 'CSGO da Depressão',
-      img: './assets/site_cs_go.png',
-      tipo: 'Estudo',
-      ano: '2024',
-      resumo: 'Site colaborativo sobre CS:GO, desafio proposto em aula.',
-      destaques: [
-        'Trabalho em equipe com Git.',
-      ],
-      tecnologias: ['HTML', 'CSS', 'JavaScript'],
-      git: 'https://github.com/Jailsonr12/Site_CsGo/tree/master',
-      link: 'https://site-cs-go.vercel.app/',
-    },
-    {
-      title: 'Projeto Valorant',
-      img: './assets/inicio_vava.png',
-      tipo: 'Estudo',
-      ano: '2024',
-      resumo: 'Reprodução fiel de um layout criado no Figma.',
-      destaques: [
-        'Exercício de medir, alinhar e respeitar o design à risca.',
-      ],
-      tecnologias: ['HTML', 'CSS'],
-      git: 'https://github.com/Jailsonr12/vava',
-      link: 'https://www.figma.com/file/2YUQamnOmVTKvivDOFyuBr/vava?type=design&node-id=5-10&mode=design&t=4386WLy8BK5cmTjy-0',
-    },
-    {
-      title: 'Primeiro Portfólio',
-      img: './assets/jailsonr12.github.io_portfolio_.png',
-      tipo: 'Estudo',
-      ano: '2024',
-      resumo: 'Primeira versão deste portfólio.',
-      destaques: [
-        'Onde comecei a aprender HTML e CSS de verdade.',
-      ],
-      tecnologias: ['HTML', 'CSS', 'JavaScript'],
-      git: 'https://github.com/Jailsonr12/portfolio',
-      link: 'https://portfolio-brown-seven-63.vercel.app/',
     },
   ];
 }

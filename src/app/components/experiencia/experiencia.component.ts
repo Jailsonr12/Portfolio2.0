@@ -87,6 +87,7 @@ export class ExperienciaComponent {
         'Integrações com dispositivos de controle de acesso via SDK e WebSocket.',
         'Incidentes em ambiente de cliente, suporte técnico a fabricantes e liderança da squad.',
         'Simulador de dispositivos e teste de carga que viraram ferramenta e documentação oficial do produto.',
+        'Finalista do Destaques do Desenvolvimento 2026 da Senior Sistemas.',
       ]
     },
     {
