@@ -26,7 +26,8 @@
             "assets": [
               "src/favicon.ico",
               "src/assets",
-              "src/tiktok9E8jlZQifKSQwgsriUp0f3waMAlCZr7y.txt"
+              "src/tiktok9E8jlZQifKSQwgsriUp0f3waMAlCZr7y.txt",
+              "src/ads.txt"
             ],
             "styles": [
               "src/styles.scss"
